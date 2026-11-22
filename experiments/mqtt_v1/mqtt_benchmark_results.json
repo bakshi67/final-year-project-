@@ -1,0 +1,200 @@
+{
+  "timestamp_utc": "2026-11-20T22:16:52.389867+00:00",
+  "total_canonical_events": 11,
+  "payload_footprint_benchmark": {
+    "raw_waveform_baseline_bytes": 30000,
+    "raw_waveform_specification": "30-second window, 125 Hz sampling, bimodal ECG+PPG, float32 representation (3750 * 2 * 4 = 30,000 bytes)",
+    "canonical_json": {
+      "mean_bytes": 3362.5,
+      "min_bytes": 2547,
+      "max_bytes": 4091
+    },
+    "compact_json": {
+      "mean_bytes": 2673.9,
+      "min_bytes": 2020,
+      "max_bytes": 3285
+    },
+    "compact_bytes_compressed": {
+      "mean_bytes": 1386.0,
+      "min_bytes": 1169,
+      "max_bytes": 1636
+    },
+    "mean_bandwidth_reduction_vs_raw_waveform_pct": 95.38,
+    "mean_compact_json_reduction_vs_raw_waveform_pct": 91.09,
+    "per_event_measurements": [
+      {
+        "event_id": "eshe_live_bidmc43_w6_66a940e0",
+        "pipeline_mode": "LIVE_INFERENCE",
+        "canonical_json_bytes": 3335,
+        "compact_json_bytes": 2643,
+        "compact_bytes_compressed": 1323,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 11.35,
+        "compression_ratio_compressed_vs_raw": 22.68,
+        "bandwidth_reduction_pct": 95.59
+      },
+      {
+        "event_id": "eshe_rsch_bidmc43_w6_abcf7758",
+        "pipeline_mode": "RESEARCH_EVALUATION",
+        "canonical_json_bytes": 3795,
+        "compact_json_bytes": 2993,
+        "compact_bytes_compressed": 1493,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 10.02,
+        "compression_ratio_compressed_vs_raw": 20.09,
+        "bandwidth_reduction_pct": 95.02
+      },
+      {
+        "event_id": "eshe_live_bidmc46_w12_7872ba66",
+        "pipeline_mode": "LIVE_INFERENCE",
+        "canonical_json_bytes": 3348,
+        "compact_json_bytes": 2654,
+        "compact_bytes_compressed": 1328,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 11.3,
+        "compression_ratio_compressed_vs_raw": 22.59,
+        "bandwidth_reduction_pct": 95.57
+      },
+      {
+        "event_id": "eshe_rsch_bidmc46_w12_7a8e207e",
+        "pipeline_mode": "RESEARCH_EVALUATION",
+        "canonical_json_bytes": 4074,
+        "compact_json_bytes": 3270,
+        "compact_bytes_compressed": 1634,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 9.17,
+        "compression_ratio_compressed_vs_raw": 18.36,
+        "bandwidth_reduction_pct": 94.55
+      },
+      {
+        "event_id": "eshe_live_bidmc32_w7_4cedb6db",
+        "pipeline_mode": "LIVE_INFERENCE",
+        "canonical_json_bytes": 3352,
+        "compact_json_bytes": 2656,
+        "compact_bytes_compressed": 1330,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 11.3,
+        "compression_ratio_compressed_vs_raw": 22.56,
+        "bandwidth_reduction_pct": 95.57
+      },
+      {
+        "event_id": "eshe_rsch_bidmc32_w7_7fc8d24a",
+        "pipeline_mode": "RESEARCH_EVALUATION",
+        "canonical_json_bytes": 4091,
+        "compact_json_bytes": 3285,
+        "compact_bytes_compressed": 1636,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 9.13,
+        "compression_ratio_compressed_vs_raw": 18.34,
+        "bandwidth_reduction_pct": 94.55
+      },
+      {
+        "event_id": "eshe_live_bidmc53_w25_db6ede5c",
+        "pipeline_mode": "LIVE_INFERENCE",
+        "canonical_json_bytes": 3257,
+        "compact_json_bytes": 2562,
+        "compact_bytes_compressed": 1331,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 11.71,
+        "compression_ratio_compressed_vs_raw": 22.54,
+        "bandwidth_reduction_pct": 95.56
+      },
+      {
+        "event_id": "eshe_rsch_bidmc53_w25_fa02aaca",
+        "pipeline_mode": "RESEARCH_EVALUATION",
+        "canonical_json_bytes": 3717,
+        "compact_json_bytes": 2912,
+        "compact_bytes_compressed": 1501,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 10.3,
+        "compression_ratio_compressed_vs_raw": 19.99,
+        "bandwidth_reduction_pct": 95.0
+      },
+      {
+        "event_id": "eshe_live_bidmc43_w6_e7834a2f",
+        "pipeline_mode": "LIVE_INFERENCE",
+        "canonical_json_bytes": 2925,
+        "compact_json_bytes": 2398,
+        "compact_bytes_compressed": 1331,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 12.51,
+        "compression_ratio_compressed_vs_raw": 22.54,
+        "bandwidth_reduction_pct": 95.56
+      },
+      {
+        "event_id": "eshe_live_bidmc43_w6_4aaf16b2",
+        "pipeline_mode": "LIVE_INFERENCE",
+        "canonical_json_bytes": 2547,
+        "compact_json_bytes": 2020,
+        "compact_bytes_compressed": 1170,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 14.85,
+        "compression_ratio_compressed_vs_raw": 25.64,
+        "bandwidth_reduction_pct": 96.1
+      },
+      {
+        "event_id": "eshe_live_bidmc43_w6_13b1bca1",
+        "pipeline_mode": "LIVE_INFERENCE",
+        "canonical_json_bytes": 2547,
+        "compact_json_bytes": 2020,
+        "compact_bytes_compressed": 1169,
+        "raw_waveform_bytes": 30000,
+        "compression_ratio_compact_json_vs_raw": 14.85,
+        "compression_ratio_compressed_vs_raw": 25.66,
+        "bandwidth_reduction_pct": 96.1
+      }
+    ]
+  },
+  "qos_delivery_benchmark": {
+    "QoS_0": {
+      "messages_enqueued": 11,
+      "messages_published": 11,
+      "broker_pubacks_received": 0,
+      "application_acks_received": 11,
+      "application_nacks_received": 0,
+      "retries_attempted": 0,
+      "duplicates_filtered": 0,
+      "dead_letters_recorded": 0,
+      "reconnections_count": 0,
+      "total_bytes_sent": 29413,
+      "total_bytes_received": 29413,
+      "avg_payload_bytes_sent": 2673.9,
+      "delivery_success_rate_pct": 100.0,
+      "latency_ms": {
+        "count": 11,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p95": 0.0
+      },
+      "total_wall_clock_time_ms": 1.57,
+      "received_event_count": 11,
+      "pending_outbox_count": 0
+    },
+    "QoS_1": {
+      "messages_enqueued": 11,
+      "messages_published": 11,
+      "broker_pubacks_received": 11,
+      "application_acks_received": 11,
+      "application_nacks_received": 0,
+      "retries_attempted": 0,
+      "duplicates_filtered": 0,
+      "dead_letters_recorded": 0,
+      "reconnections_count": 0,
+      "total_bytes_sent": 29413,
+      "total_bytes_received": 29413,
+      "avg_payload_bytes_sent": 2673.9,
+      "delivery_success_rate_pct": 100.0,
+      "latency_ms": {
+        "count": 11,
+        "mean": 0.63,
+        "min": 0.0,
+        "max": 6.96,
+        "p95": 6.96
+      },
+      "total_wall_clock_time_ms": 1.44,
+      "received_event_count": 11,
+      "pending_outbox_count": 0
+    }
+  }
+}

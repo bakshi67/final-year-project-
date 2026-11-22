@@ -1,0 +1,20 @@
+{
+  "best_epoch": 4,
+  "best_val_mae_bpm": 2.7585158348083496,
+  "best_val_rmse_bpm": 3.929682970046997,
+  "best_val_bias_bpm": -1.1472673416137695,
+  "best_val_std_error_bpm": 3.758481979370117,
+  "best_val_pearson_r": -0.09360006709860029,
+  "total_epochs_trained": 11,
+  "total_time_seconds": 67.87144446372986,
+  "checkpoint_path": "C:\\Users\\ARGHA\\Downloads\\Final year project\\experiments\\cardiorespnet_bidmc_v1\\best_checkpoint.pt",
+  "dataset_stats": {
+    "train_recordings": 37,
+    "train_patients": 30,
+    "train_windows": 1147,
+    "val_recordings": 8,
+    "val_patients": 8,
+    "val_windows": 248,
+    "batch_size": 16
+  }
+}

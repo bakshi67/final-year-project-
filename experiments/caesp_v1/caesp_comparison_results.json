@@ -1,0 +1,436 @@
+{
+  "total_events_evaluated": 11,
+  "total_review_required_events": 7,
+  "review_required_event_ids": [
+    "eshe_live_bidmc43_w6_13b1bca1",
+    "eshe_live_bidmc43_w6_4aaf16b2",
+    "eshe_live_bidmc43_w6_e7834a2f",
+    "eshe_live_bidmc53_w25_db6ede5c",
+    "eshe_rsch_bidmc32_w7_7fc8d24a",
+    "eshe_rsch_bidmc46_w12_7a8e207e",
+    "eshe_rsch_bidmc53_w25_fa02aaca"
+  ],
+  "mean_delivery_rank_for_review_events": {
+    "caesp": 4.0,
+    "fifo": 7.857,
+    "confidence_only": 5.0,
+    "severity_only": 4.857
+  },
+  "relative_latency_reduction_vs_fifo_pct": 49.09,
+  "bottleneck_capacity_sweep": {
+    "top_1": {
+      "channel_capacity_k": 1,
+      "total_review_events": 7,
+      "caesp_captured_count": 1,
+      "caesp_capture_rate_pct": 14.29,
+      "fifo_captured_count": 0,
+      "fifo_capture_rate_pct": 0.0,
+      "confidence_captured_count": 1,
+      "confidence_capture_rate_pct": 14.29,
+      "severity_captured_count": 1,
+      "severity_capture_rate_pct": 14.29
+    },
+    "top_2": {
+      "channel_capacity_k": 2,
+      "total_review_events": 7,
+      "caesp_captured_count": 2,
+      "caesp_capture_rate_pct": 28.57,
+      "fifo_captured_count": 0,
+      "fifo_capture_rate_pct": 0.0,
+      "confidence_captured_count": 2,
+      "confidence_capture_rate_pct": 28.57,
+      "severity_captured_count": 2,
+      "severity_capture_rate_pct": 28.57
+    },
+    "top_3": {
+      "channel_capacity_k": 3,
+      "total_review_events": 7,
+      "caesp_captured_count": 3,
+      "caesp_capture_rate_pct": 42.86,
+      "fifo_captured_count": 0,
+      "fifo_capture_rate_pct": 0.0,
+      "confidence_captured_count": 3,
+      "confidence_capture_rate_pct": 42.86,
+      "severity_captured_count": 3,
+      "severity_capture_rate_pct": 42.86
+    },
+    "top_5": {
+      "channel_capacity_k": 5,
+      "total_review_events": 7,
+      "caesp_captured_count": 5,
+      "caesp_capture_rate_pct": 71.43,
+      "fifo_captured_count": 1,
+      "fifo_capture_rate_pct": 14.29,
+      "confidence_captured_count": 5,
+      "confidence_capture_rate_pct": 71.43,
+      "severity_captured_count": 4,
+      "severity_capture_rate_pct": 57.14
+    },
+    "top_8": {
+      "channel_capacity_k": 8,
+      "total_review_events": 7,
+      "caesp_captured_count": 7,
+      "caesp_capture_rate_pct": 100.0,
+      "fifo_captured_count": 4,
+      "fifo_capture_rate_pct": 57.14,
+      "confidence_captured_count": 5,
+      "confidence_capture_rate_pct": 71.43,
+      "severity_captured_count": 6,
+      "severity_capture_rate_pct": 85.71
+    }
+  },
+  "event_detailed_comparisons": [
+    {
+      "event_id": "eshe_live_bidmc43_w6_e7834a2f",
+      "pipeline_mode": "LIVE_INFERENCE",
+      "event_type": "EXPERIMENTAL_OOD_WARNING",
+      "predicted_rr_bpm": 17.7,
+      "uncertainty_sigma": 1.43,
+      "requires_review": true,
+      "review_reasons": [
+        "OUT_OF_DISTRIBUTION_MODALITY_CONDITION",
+        "PPG_EXPERIMENTALLY_ZERO_REPLACED",
+        "COMPROMISED_SIGNAL_QUALITY"
+      ],
+      "caesp": {
+        "composite_score": 35.61,
+        "priority_tier": "MANUAL_REVIEW_REQUIRED",
+        "tier_rank": 3,
+        "transmission_rank": 1,
+        "escalation_reasons": [
+          "OUT_OF_DISTRIBUTION_MODALITY_CONDITION",
+          "MISSING_OR_ZERO_REPLACED_MODALITY",
+          "SIGNAL_QUALITY_UNUSABLE",
+          "ESHE_REQUIRES_REVIEW_FLAG"
+        ],
+        "is_escalated": true,
+        "dimension_scores": {
+          "SEVERITY": 0.12142857142857137,
+          "OOD_STATUS": 1.0,
+          "SIGNAL_QUALITY_URGENCY": 0.01967611312866202,
+          "UNCERTAINTY": 0.21499999999999997,
+          "BASELINE": 0.2124999999999999,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 1.0,
+          "EVIDENCE_COMPLETENESS": 0.25
+        }
+      },
+      "fifo_rank": 9,
+      "confidence_only_rank": 5,
+      "severity_only_rank": 4
+    },
+    {
+      "event_id": "eshe_live_bidmc43_w6_4aaf16b2",
+      "pipeline_mode": "LIVE_INFERENCE",
+      "event_type": "SIGNAL_QUALITY_WARNING",
+      "predicted_rr_bpm": 19.6,
+      "uncertainty_sigma": 1.42,
+      "requires_review": true,
+      "review_reasons": [
+        "COMPROMISED_SIGNAL_QUALITY"
+      ],
+      "caesp": {
+        "composite_score": 28.79,
+        "priority_tier": "MANUAL_REVIEW_REQUIRED",
+        "tier_rank": 3,
+        "transmission_rank": 2,
+        "escalation_reasons": [
+          "ECG_SIGNAL_QUALITY_DEGRADED",
+          "SIGNAL_QUALITY_UNUSABLE",
+          "ESHE_REQUIRES_REVIEW_FLAG"
+        ],
+        "is_escalated": true,
+        "dimension_scores": {
+          "SEVERITY": 0.25714285714285723,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.5159767668694257,
+          "UNCERTAINTY": 0.20999999999999996,
+          "BASELINE": 0.4500000000000002,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.9680464662611485,
+          "EVIDENCE_COMPLETENESS": 0.25
+        }
+      },
+      "fifo_rank": 10,
+      "confidence_only_rank": 4,
+      "severity_only_rank": 3
+    },
+    {
+      "event_id": "eshe_live_bidmc53_w25_db6ede5c",
+      "pipeline_mode": "LIVE_INFERENCE",
+      "event_type": "SIGNAL_QUALITY_WARNING",
+      "predicted_rr_bpm": 19.6,
+      "uncertainty_sigma": 1.42,
+      "requires_review": false,
+      "review_reasons": [],
+      "caesp": {
+        "composite_score": 22.88,
+        "priority_tier": "MANUAL_REVIEW_REQUIRED",
+        "tier_rank": 3,
+        "transmission_rank": 3,
+        "escalation_reasons": [
+          "ECG_SIGNAL_QUALITY_DEGRADED"
+        ],
+        "is_escalated": true,
+        "dimension_scores": {
+          "SEVERITY": 0.25714285714285723,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.36534085472424827,
+          "UNCERTAINTY": 0.20999999999999996,
+          "BASELINE": 0.4500000000000002,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.5868404547373455,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 7,
+      "confidence_only_rank": 2,
+      "severity_only_rank": 1
+    },
+    {
+      "event_id": "eshe_rsch_bidmc53_w25_fa02aaca",
+      "pipeline_mode": "RESEARCH_EVALUATION",
+      "event_type": "SIGNAL_QUALITY_WARNING",
+      "predicted_rr_bpm": 19.6,
+      "uncertainty_sigma": 1.42,
+      "requires_review": false,
+      "review_reasons": [],
+      "caesp": {
+        "composite_score": 22.88,
+        "priority_tier": "MANUAL_REVIEW_REQUIRED",
+        "tier_rank": 3,
+        "transmission_rank": 4,
+        "escalation_reasons": [
+          "ECG_SIGNAL_QUALITY_DEGRADED"
+        ],
+        "is_escalated": true,
+        "dimension_scores": {
+          "SEVERITY": 0.25714285714285723,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.36534085472424827,
+          "UNCERTAINTY": 0.20999999999999996,
+          "BASELINE": 0.4500000000000002,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.5868404547373455,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 8,
+      "confidence_only_rank": 3,
+      "severity_only_rank": 2
+    },
+    {
+      "event_id": "eshe_live_bidmc43_w6_13b1bca1",
+      "pipeline_mode": "LIVE_INFERENCE",
+      "event_type": "SIGNAL_QUALITY_WARNING",
+      "predicted_rr_bpm": 16.2,
+      "uncertainty_sigma": 1.28,
+      "requires_review": true,
+      "review_reasons": [
+        "COMPROMISED_SIGNAL_QUALITY"
+      ],
+      "caesp": {
+        "composite_score": 19.63,
+        "priority_tier": "MANUAL_REVIEW_REQUIRED",
+        "tier_rank": 3,
+        "transmission_rank": 5,
+        "escalation_reasons": [
+          "ECG_SIGNAL_QUALITY_DEGRADED",
+          "SIGNAL_QUALITY_UNUSABLE",
+          "ESHE_REQUIRES_REVIEW_FLAG"
+        ],
+        "is_escalated": true,
+        "dimension_scores": {
+          "SEVERITY": 0.1,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.5159767668694257,
+          "UNCERTAINTY": 0.14,
+          "BASELINE": 0.02499999999999991,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.9680464662611485,
+          "EVIDENCE_COMPLETENESS": 0.25
+        }
+      },
+      "fifo_rank": 11,
+      "confidence_only_rank": 1,
+      "severity_only_rank": 7
+    },
+    {
+      "event_id": "eshe_rsch_bidmc32_w7_7fc8d24a",
+      "pipeline_mode": "RESEARCH_EVALUATION",
+      "event_type": "MANUAL_REVIEW_REQUIRED",
+      "predicted_rr_bpm": 15.99,
+      "uncertainty_sigma": 2.13,
+      "requires_review": true,
+      "review_reasons": [
+        "HIGH_BENCHMARK_ERROR"
+      ],
+      "caesp": {
+        "composite_score": 17.74,
+        "priority_tier": "MANUAL_REVIEW_REQUIRED",
+        "tier_rank": 3,
+        "transmission_rank": 6,
+        "escalation_reasons": [
+          "ESHE_REQUIRES_REVIEW_FLAG"
+        ],
+        "is_escalated": true,
+        "dimension_scores": {
+          "SEVERITY": 0.1,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.2586542277965943,
+          "UNCERTAINTY": 0.565,
+          "BASELINE": 0.0012499999999999734,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.4751575570436317,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 6,
+      "confidence_only_rank": 9,
+      "severity_only_rank": 11
+    },
+    {
+      "event_id": "eshe_rsch_bidmc46_w12_7a8e207e",
+      "pipeline_mode": "RESEARCH_EVALUATION",
+      "event_type": "MANUAL_REVIEW_REQUIRED",
+      "predicted_rr_bpm": 15.72,
+      "uncertainty_sigma": 2.2,
+      "requires_review": true,
+      "review_reasons": [
+        "PROLONGED_RESPIRATORY_PAUSE_FLAG"
+      ],
+      "caesp": {
+        "composite_score": 16.41,
+        "priority_tier": "MANUAL_REVIEW_REQUIRED",
+        "tier_rank": 3,
+        "transmission_rank": 7,
+        "escalation_reasons": [
+          "ESHE_REQUIRES_REVIEW_FLAG"
+        ],
+        "is_escalated": true,
+        "dimension_scores": {
+          "SEVERITY": 0.1,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.19148579364021623,
+          "UNCERTAINTY": 0.6000000000000001,
+          "BASELINE": 0.03499999999999992,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.25222472498814263,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 4,
+      "confidence_only_rank": 11,
+      "severity_only_rank": 6
+    },
+    {
+      "event_id": "eshe_live_bidmc32_w7_4cedb6db",
+      "pipeline_mode": "LIVE_INFERENCE",
+      "event_type": "RESPIRATORY_RATE_ESTIMATE",
+      "predicted_rr_bpm": 15.99,
+      "uncertainty_sigma": 2.13,
+      "requires_review": false,
+      "review_reasons": [],
+      "caesp": {
+        "composite_score": 17.74,
+        "priority_tier": "DEFERRED",
+        "tier_rank": 0,
+        "transmission_rank": 8,
+        "escalation_reasons": [],
+        "is_escalated": false,
+        "dimension_scores": {
+          "SEVERITY": 0.1,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.2586542277965943,
+          "UNCERTAINTY": 0.565,
+          "BASELINE": 0.0012499999999999734,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.4751575570436317,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 5,
+      "confidence_only_rank": 8,
+      "severity_only_rank": 10
+    },
+    {
+      "event_id": "eshe_live_bidmc46_w12_7872ba66",
+      "pipeline_mode": "LIVE_INFERENCE",
+      "event_type": "RESPIRATORY_RATE_ESTIMATE",
+      "predicted_rr_bpm": 15.72,
+      "uncertainty_sigma": 2.2,
+      "requires_review": false,
+      "review_reasons": [],
+      "caesp": {
+        "composite_score": 16.41,
+        "priority_tier": "DEFERRED",
+        "tier_rank": 0,
+        "transmission_rank": 9,
+        "escalation_reasons": [],
+        "is_escalated": false,
+        "dimension_scores": {
+          "SEVERITY": 0.1,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.19148579364021623,
+          "UNCERTAINTY": 0.6000000000000001,
+          "BASELINE": 0.03499999999999992,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.25222472498814263,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 3,
+      "confidence_only_rank": 10,
+      "severity_only_rank": 5
+    },
+    {
+      "event_id": "eshe_live_bidmc43_w6_66a940e0",
+      "pipeline_mode": "LIVE_INFERENCE",
+      "event_type": "RESPIRATORY_RATE_ESTIMATE",
+      "predicted_rr_bpm": 16.16,
+      "uncertainty_sigma": 1.86,
+      "requires_review": false,
+      "review_reasons": [],
+      "caesp": {
+        "composite_score": 10.06,
+        "priority_tier": "DEFERRED",
+        "tier_rank": 0,
+        "transmission_rank": 10,
+        "escalation_reasons": [],
+        "is_escalated": false,
+        "dimension_scores": {
+          "SEVERITY": 0.1,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.02581482343375674,
+          "UNCERTAINTY": 0.43000000000000005,
+          "BASELINE": 0.020000000000000018,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.012277420610189438,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 1,
+      "confidence_only_rank": 6,
+      "severity_only_rank": 8
+    },
+    {
+      "event_id": "eshe_rsch_bidmc43_w6_abcf7758",
+      "pipeline_mode": "RESEARCH_EVALUATION",
+      "event_type": "RESPIRATORY_RATE_ESTIMATE",
+      "predicted_rr_bpm": 16.16,
+      "uncertainty_sigma": 1.86,
+      "requires_review": false,
+      "review_reasons": [],
+      "caesp": {
+        "composite_score": 10.06,
+        "priority_tier": "DEFERRED",
+        "tier_rank": 0,
+        "transmission_rank": 11,
+        "escalation_reasons": [],
+        "is_escalated": false,
+        "dimension_scores": {
+          "SEVERITY": 0.1,
+          "OOD_STATUS": 0.0,
+          "SIGNAL_QUALITY_URGENCY": 0.02581482343375674,
+          "UNCERTAINTY": 0.43000000000000005,
+          "BASELINE": 0.020000000000000018,
+          "MULTIMODAL_QUALITY_DIVERGENCE": 0.012277420610189438,
+          "EVIDENCE_COMPLETENESS": 0.0
+        }
+      },
+      "fifo_rank": 2,
+      "confidence_only_rank": 7,
+      "severity_only_rank": 9
+    }
+  ]
+}

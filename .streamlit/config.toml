@@ -1,0 +1,9 @@
+[secrets]
+files = [".streamlit/secrets.toml"]
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+port = 8501

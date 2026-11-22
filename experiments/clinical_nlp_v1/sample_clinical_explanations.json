@@ -1,0 +1,838 @@
+[
+  {
+    "pipeline_mode": "LIVE_INFERENCE",
+    "event_id": "evt_live_bidmc43_w6_9605d2f2",
+    "timestamp_iso": "2026-11-20T21:08:56.174601+00:00",
+    "recording_id": "bidmc43",
+    "patient_id": "s29125",
+    "window_index": 6,
+    "start_time_s": 90.0,
+    "end_time_s": 120.0,
+    "predicted_respiratory_rate_bpm": 16.16,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 1.2437,
+      "predicted_std_bpm": 1.86,
+      "uncertainty_tier": "MODERATE",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.980323886871338,
+      "ecg_quality_tier": "OPTIMAL",
+      "ppg_composite_sqi": 0.9680464662611485,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": null,
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": true,
+      "ecg_status": "NORMAL",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 3.78,
+      "ecg_peak_energy_ratio": 0.8231,
+      "ppg_pulse_concentration_factor": 1.29,
+      "ppg_pulse_energy_ratio": 0.274,
+      "completeness_residual_bpm": 0.000364,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 3.78x concentration around detected R-peaks (82.3% of attribution mass within +/-75 ms); PPG attribution shows 1.29x concentration around systolic peaks (27.4% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "LIVE_DETECTOR_UNAVAILABLE",
+      "reference_pause_flag": null,
+      "live_pause_detected": false,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 16.2 breaths per minute for the analyzed 30-second signal window (90.0s to 120.0s in recording bidmc43). The estimation is derived from synchronized ECG and PPG inputs in standard bimodal operation. Signal Quality: ECG quality is evaluated as OPTIMAL (composite SQI: 0.98), and PPG quality is OPTIMAL (composite SQI: 0.97). Note: Quality tiers are engineering-defined signal metrics, not clinically validated classifications. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 1.9 bpm (MODERATE uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 3.78x concentration around detected R-peaks (82.3% of attribution mass within +/-75 ms); PPG attribution shows 1.29x concentration around systolic peaks (27.4% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc43",
+      "window_index:6",
+      "time_span:90.0s-120.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:LIVE_INFERENCE",
+      "ecg_sqi:0.98",
+      "ppg_sqi:0.97",
+      "uncertainty_std_bpm:1.86",
+      "ig_residual_bpm:0.000364"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": false,
+    "review_reasons": [],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "RESEARCH_EVALUATION",
+    "event_id": "evt_rsch_bidmc43_w6_a62f4647",
+    "timestamp_iso": "2026-11-20T21:08:56.174601+00:00",
+    "recording_id": "bidmc43",
+    "patient_id": "s29125",
+    "window_index": 6,
+    "start_time_s": 90.0,
+    "end_time_s": 120.0,
+    "predicted_respiratory_rate_bpm": 16.16,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 1.2437,
+      "predicted_std_bpm": 1.86,
+      "uncertainty_tier": "MODERATE",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.980323886871338,
+      "ecg_quality_tier": "OPTIMAL",
+      "ppg_composite_sqi": 0.9680464662611485,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": null,
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": true,
+      "ecg_status": "NORMAL",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 3.78,
+      "ecg_peak_energy_ratio": 0.8231,
+      "ppg_pulse_concentration_factor": 1.29,
+      "ppg_pulse_energy_ratio": 0.274,
+      "completeness_residual_bpm": 0.000364,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 3.78x concentration around detected R-peaks (82.3% of attribution mass within +/-75 ms); PPG attribution shows 1.29x concentration around systolic peaks (27.4% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "RESEARCH_REFERENCE_ANNOTATION",
+      "reference_pause_flag": false,
+      "live_pause_detected": null,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": {
+      "reference_rr_bpm": 16.18,
+      "annotator_id": "Annotator 1",
+      "prediction_error_bpm": 0.02,
+      "is_high_error_window": false,
+      "research_disclaimer": "RESEARCH ONLY: Reference targets and error metrics are retrospective research benchmarks and cannot exist during live clinical deployment."
+    },
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 16.2 breaths per minute for the analyzed 30-second signal window (90.0s to 120.0s in recording bidmc43). The estimation is derived from synchronized ECG and PPG inputs in standard bimodal operation. Signal Quality: ECG quality is evaluated as OPTIMAL (composite SQI: 0.98), and PPG quality is OPTIMAL (composite SQI: 0.97). Note: Quality tiers are engineering-defined signal metrics, not clinically validated classifications. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 1.9 bpm (MODERATE uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 3.78x concentration around detected R-peaks (82.3% of attribution mass within +/-75 ms); PPG attribution shows 1.29x concentration around systolic peaks (27.4% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Research Benchmark Context: The independent ground-truth respiratory rate from Annotator 1 is 16.2 bpm (absolute error: 0.0 bpm). Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc43",
+      "window_index:6",
+      "time_span:90.0s-120.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:RESEARCH_EVALUATION",
+      "ecg_sqi:0.98",
+      "ppg_sqi:0.97",
+      "uncertainty_std_bpm:1.86",
+      "ig_residual_bpm:0.000364",
+      "research_reference_rr:16.18"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": false,
+    "review_reasons": [],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "LIVE_INFERENCE",
+    "event_id": "evt_live_bidmc46_w12_bda74953",
+    "timestamp_iso": "2026-11-20T21:08:56.190356+00:00",
+    "recording_id": "bidmc46",
+    "patient_id": "s29866",
+    "window_index": 12,
+    "start_time_s": 180.0,
+    "end_time_s": 210.0,
+    "predicted_respiratory_rate_bpm": 15.72,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 1.5794,
+      "predicted_std_bpm": 2.2,
+      "uncertainty_tier": "MODERATE",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.6824018438657125,
+      "ecg_quality_tier": "ACCEPTABLE",
+      "ppg_composite_sqi": 0.9346265688538551,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": null,
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": true,
+      "ecg_status": "NORMAL",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 1.87,
+      "ecg_peak_energy_ratio": 0.5019,
+      "ppg_pulse_concentration_factor": 1.12,
+      "ppg_pulse_energy_ratio": 0.3058,
+      "completeness_residual_bpm": -0.000393,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 1.87x concentration around detected R-peaks (50.2% of attribution mass within +/-75 ms); PPG attribution shows 1.12x concentration around systolic peaks (30.6% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "LIVE_DETECTOR_UNAVAILABLE",
+      "reference_pause_flag": null,
+      "live_pause_detected": false,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 15.7 breaths per minute for the analyzed 30-second signal window (180.0s to 210.0s in recording bidmc46). The estimation is derived from synchronized ECG and PPG inputs in standard bimodal operation. Signal Quality: ECG quality is evaluated as ACCEPTABLE (composite SQI: 0.68), and PPG quality is OPTIMAL (composite SQI: 0.93). Note: Quality tiers are engineering-defined signal metrics, not clinically validated classifications. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 2.2 bpm (MODERATE uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 1.87x concentration around detected R-peaks (50.2% of attribution mass within +/-75 ms); PPG attribution shows 1.12x concentration around systolic peaks (30.6% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc46",
+      "window_index:12",
+      "time_span:180.0s-210.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:LIVE_INFERENCE",
+      "ecg_sqi:0.68",
+      "ppg_sqi:0.93",
+      "uncertainty_std_bpm:2.20",
+      "ig_residual_bpm:-0.000393"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": false,
+    "review_reasons": [],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "RESEARCH_EVALUATION",
+    "event_id": "evt_rsch_bidmc46_w12_62523983",
+    "timestamp_iso": "2026-11-20T21:08:56.190356+00:00",
+    "recording_id": "bidmc46",
+    "patient_id": "s29866",
+    "window_index": 12,
+    "start_time_s": 180.0,
+    "end_time_s": 210.0,
+    "predicted_respiratory_rate_bpm": 15.72,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 1.5794,
+      "predicted_std_bpm": 2.2,
+      "uncertainty_tier": "MODERATE",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.6824018438657125,
+      "ecg_quality_tier": "ACCEPTABLE",
+      "ppg_composite_sqi": 0.9346265688538551,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": null,
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": true,
+      "ecg_status": "NORMAL",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 1.87,
+      "ecg_peak_energy_ratio": 0.5019,
+      "ppg_pulse_concentration_factor": 1.12,
+      "ppg_pulse_energy_ratio": 0.3058,
+      "completeness_residual_bpm": -0.000393,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 1.87x concentration around detected R-peaks (50.2% of attribution mass within +/-75 ms); PPG attribution shows 1.12x concentration around systolic peaks (30.6% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "RESEARCH_REFERENCE_ANNOTATION",
+      "reference_pause_flag": true,
+      "live_pause_detected": null,
+      "prolonged_intervals_sec": [
+        18.5
+      ],
+      "max_interval_sec": 18.5,
+      "requires_clinical_review": true
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 15.7 breaths per minute for the analyzed 30-second signal window (180.0s to 210.0s in recording bidmc46). The estimation is derived from synchronized ECG and PPG inputs in standard bimodal operation. Signal Quality: ECG quality is evaluated as ACCEPTABLE (composite SQI: 0.68), and PPG quality is OPTIMAL (composite SQI: 0.93). Note: Quality tiers are engineering-defined signal metrics, not clinically validated classifications. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 2.2 bpm (MODERATE uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 1.87x concentration around detected R-peaks (50.2% of attribution mass within +/-75 ms); PPG attribution shows 1.12x concentration around systolic peaks (30.6% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Research Annotation Observation: An extended interval was present in the reference breath annotations for this experimental window (detected intervals: 18.5s). This flag reflects reference annotation timing in an offline research setting; it does not constitute a clinical diagnosis of central or obstructive sleep apnea, nor does it represent a confirmed live apnea event. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc46",
+      "window_index:12",
+      "time_span:180.0s-210.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:RESEARCH_EVALUATION",
+      "ecg_sqi:0.68",
+      "ppg_sqi:0.93",
+      "uncertainty_std_bpm:2.20",
+      "ig_residual_bpm:-0.000393"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact.",
+      "Prolonged respiratory interval flags reflect reference annotation pauses in research data and do not constitute an apnea diagnosis."
+    ],
+    "requires_review": true,
+    "review_reasons": [
+      "PROLONGED_RESPIRATORY_PAUSE_FLAG"
+    ],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "LIVE_INFERENCE",
+    "event_id": "evt_live_bidmc32_w7_ae1c41f0",
+    "timestamp_iso": "2026-11-20T21:08:56.206959+00:00",
+    "recording_id": "bidmc32",
+    "patient_id": "s17756",
+    "window_index": 7,
+    "start_time_s": 105.0,
+    "end_time_s": 135.0,
+    "predicted_respiratory_rate_bpm": 15.99,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 1.5148,
+      "predicted_std_bpm": 2.13,
+      "uncertainty_tier": "MODERATE",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.5037669936815898,
+      "ecg_quality_tier": "ACCEPTABLE",
+      "ppg_composite_sqi": 0.9789245507252216,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": null,
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": true,
+      "ecg_status": "NORMAL",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 0.74,
+      "ecg_peak_energy_ratio": 0.1498,
+      "ppg_pulse_concentration_factor": 1.07,
+      "ppg_pulse_energy_ratio": 0.2215,
+      "completeness_residual_bpm": -0.00049,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 0.74x concentration around detected R-peaks (15.0% of attribution mass within +/-75 ms); PPG attribution shows 1.07x concentration around systolic peaks (22.1% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "LIVE_DETECTOR_UNAVAILABLE",
+      "reference_pause_flag": null,
+      "live_pause_detected": false,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 16.0 breaths per minute for the analyzed 30-second signal window (105.0s to 135.0s in recording bidmc32). The estimation is derived from synchronized ECG and PPG inputs in standard bimodal operation. Signal Quality: ECG quality is evaluated as ACCEPTABLE (composite SQI: 0.50), and PPG quality is OPTIMAL (composite SQI: 0.98). Note: Quality tiers are engineering-defined signal metrics, not clinically validated classifications. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 2.1 bpm (MODERATE uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 0.74x concentration around detected R-peaks (15.0% of attribution mass within +/-75 ms); PPG attribution shows 1.07x concentration around systolic peaks (22.1% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc32",
+      "window_index:7",
+      "time_span:105.0s-135.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:LIVE_INFERENCE",
+      "ecg_sqi:0.50",
+      "ppg_sqi:0.98",
+      "uncertainty_std_bpm:2.13",
+      "ig_residual_bpm:-0.000490"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": false,
+    "review_reasons": [],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "RESEARCH_EVALUATION",
+    "event_id": "evt_rsch_bidmc32_w7_37b8ce0a",
+    "timestamp_iso": "2026-11-20T21:08:56.206959+00:00",
+    "recording_id": "bidmc32",
+    "patient_id": "s17756",
+    "window_index": 7,
+    "start_time_s": 105.0,
+    "end_time_s": 135.0,
+    "predicted_respiratory_rate_bpm": 15.99,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 1.5148,
+      "predicted_std_bpm": 2.13,
+      "uncertainty_tier": "MODERATE",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.5037669936815898,
+      "ecg_quality_tier": "ACCEPTABLE",
+      "ppg_composite_sqi": 0.9789245507252216,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": null,
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": true,
+      "ecg_status": "NORMAL",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 0.74,
+      "ecg_peak_energy_ratio": 0.1498,
+      "ppg_pulse_concentration_factor": 1.07,
+      "ppg_pulse_energy_ratio": 0.2215,
+      "completeness_residual_bpm": -0.00049,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 0.74x concentration around detected R-peaks (15.0% of attribution mass within +/-75 ms); PPG attribution shows 1.07x concentration around systolic peaks (22.1% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "RESEARCH_REFERENCE_ANNOTATION",
+      "reference_pause_flag": false,
+      "live_pause_detected": null,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": {
+      "reference_rr_bpm": 26.13,
+      "annotator_id": "Annotator 1",
+      "prediction_error_bpm": 10.14,
+      "is_high_error_window": true,
+      "research_disclaimer": "RESEARCH ONLY: Reference targets and error metrics are retrospective research benchmarks and cannot exist during live clinical deployment."
+    },
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 16.0 breaths per minute for the analyzed 30-second signal window (105.0s to 135.0s in recording bidmc32). The estimation is derived from synchronized ECG and PPG inputs in standard bimodal operation. Signal Quality: ECG quality is evaluated as ACCEPTABLE (composite SQI: 0.50), and PPG quality is OPTIMAL (composite SQI: 0.98). Note: Quality tiers are engineering-defined signal metrics, not clinically validated classifications. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 2.1 bpm (MODERATE uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 0.74x concentration around detected R-peaks (15.0% of attribution mass within +/-75 ms); PPG attribution shows 1.07x concentration around systolic peaks (22.1% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Research Benchmark Context: The independent ground-truth respiratory rate from Annotator 1 is 26.1 bpm (absolute error: 10.1 bpm). Analysis Note: In this specific evaluation window, an absolute error of 10.1 bpm was observed between the model prediction and reference annotation. Attribution or morphological analysis of this individual window does not establish a causal failure mechanism. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc32",
+      "window_index:7",
+      "time_span:105.0s-135.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:RESEARCH_EVALUATION",
+      "ecg_sqi:0.50",
+      "ppg_sqi:0.98",
+      "uncertainty_std_bpm:2.13",
+      "ig_residual_bpm:-0.000490",
+      "research_reference_rr:26.13"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": true,
+    "review_reasons": [
+      "HIGH_BENCHMARK_ERROR"
+    ],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "LIVE_INFERENCE",
+    "event_id": "evt_live_bidmc53_w25_189a8701",
+    "timestamp_iso": "2026-11-20T21:08:56.283486+00:00",
+    "recording_id": "bidmc53",
+    "patient_id": "s32628",
+    "window_index": 25,
+    "start_time_s": 375.0,
+    "end_time_s": 405.0,
+    "predicted_respiratory_rate_bpm": 19.6,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 0.6961,
+      "predicted_std_bpm": 1.42,
+      "uncertainty_tier": "LOW",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.34123891790707905,
+      "ecg_quality_tier": "DEGRADED",
+      "ppg_composite_sqi": 0.9280793726444245,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": "ECG quality is DEGRADED",
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": false,
+      "ecg_status": "MODALITY_LOW_QUALITY",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 0.96,
+      "ecg_peak_energy_ratio": 0.2379,
+      "ppg_pulse_concentration_factor": 1.54,
+      "ppg_pulse_energy_ratio": 0.3432,
+      "completeness_residual_bpm": -0.000166,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 0.96x concentration around detected R-peaks (23.8% of attribution mass within +/-75 ms); PPG attribution shows 1.54x concentration around systolic peaks (34.3% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "LIVE_DETECTOR_UNAVAILABLE",
+      "reference_pause_flag": null,
+      "live_pause_detected": false,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 19.6 breaths per minute for the analyzed 30-second signal window (375.0s to 405.0s in recording bidmc53). The estimation is derived from synchronized ECG and PPG inputs (with compromised signal quality). Caution: ECG signal quality is DEGRADED (composite SQI: 0.34), indicating elevated noise or baseline disturbance. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 1.4 bpm (LOW uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 0.96x concentration around detected R-peaks (23.8% of attribution mass within +/-75 ms); PPG attribution shows 1.54x concentration around systolic peaks (34.3% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc53",
+      "window_index:25",
+      "time_span:375.0s-405.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:LIVE_INFERENCE",
+      "ecg_sqi:0.34",
+      "ppg_sqi:0.93",
+      "uncertainty_std_bpm:1.42",
+      "ig_residual_bpm:-0.000166"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": false,
+    "review_reasons": [],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "RESEARCH_EVALUATION",
+    "event_id": "evt_rsch_bidmc53_w25_f2ed31cf",
+    "timestamp_iso": "2026-11-20T21:08:56.283486+00:00",
+    "recording_id": "bidmc53",
+    "patient_id": "s32628",
+    "window_index": 25,
+    "start_time_s": 375.0,
+    "end_time_s": 405.0,
+    "predicted_respiratory_rate_bpm": 19.6,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 0.6961,
+      "predicted_std_bpm": 1.42,
+      "uncertainty_tier": "LOW",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.34123891790707905,
+      "ecg_quality_tier": "DEGRADED",
+      "ppg_composite_sqi": 0.9280793726444245,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": true,
+      "quality_alert": "ECG quality is DEGRADED",
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": false,
+      "ecg_status": "MODALITY_LOW_QUALITY",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": {
+      "ecg_rpeak_concentration_factor": 0.96,
+      "ecg_peak_energy_ratio": 0.2379,
+      "ppg_pulse_concentration_factor": 1.54,
+      "ppg_pulse_energy_ratio": 0.3432,
+      "completeness_residual_bpm": -0.000166,
+      "baseline_type": "zero",
+      "attribution_summary": "ECG attribution shows 0.96x concentration around detected R-peaks (23.8% of attribution mass within +/-75 ms); PPG attribution shows 1.54x concentration around systolic peaks (34.3% of attribution mass within +/-75 ms)"
+    },
+    "prolonged_pause_evidence": {
+      "evidence_source": "RESEARCH_REFERENCE_ANNOTATION",
+      "reference_pause_flag": false,
+      "live_pause_detected": null,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": {
+      "reference_rr_bpm": 19.58,
+      "annotator_id": "Annotator 1",
+      "prediction_error_bpm": 0.02,
+      "is_high_error_window": false,
+      "research_disclaimer": "RESEARCH ONLY: Reference targets and error metrics are retrospective research benchmarks and cannot exist during live clinical deployment."
+    },
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 19.6 breaths per minute for the analyzed 30-second signal window (375.0s to 405.0s in recording bidmc53). The estimation is derived from synchronized ECG and PPG inputs (with compromised signal quality). Caution: ECG signal quality is DEGRADED (composite SQI: 0.34), indicating elevated noise or baseline disturbance. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 1.4 bpm (LOW uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Model Attribution: ECG attribution shows 0.96x concentration around detected R-peaks (23.8% of attribution mass within +/-75 ms); PPG attribution shows 1.54x concentration around systolic peaks (34.3% of attribution mass within +/-75 ms). Methodological Note: Integrated Gradients attributions reflect the neural network's gradient sensitivity to these temporal intervals; they do not establish which physiological mechanism (such as Respiratory Sinus Arrhythmia or amplitude modulation) the model utilized. Research Benchmark Context: The independent ground-truth respiratory rate from Annotator 1 is 19.6 bpm (absolute error: 0.0 bpm). Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc53",
+      "window_index:25",
+      "time_span:375.0s-405.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:RESEARCH_EVALUATION",
+      "ecg_sqi:0.34",
+      "ppg_sqi:0.93",
+      "uncertainty_std_bpm:1.42",
+      "ig_residual_bpm:-0.000166",
+      "research_reference_rr:19.58"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": false,
+    "review_reasons": [],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "LIVE_INFERENCE",
+    "event_id": "evt_live_bidmc43_w6_083946db",
+    "timestamp_iso": "2026-11-20T21:08:56.312969+00:00",
+    "recording_id": "bidmc43",
+    "patient_id": "s29125",
+    "window_index": 6,
+    "start_time_s": 90.0,
+    "end_time_s": 120.0,
+    "predicted_respiratory_rate_bpm": 17.7,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 0.7184,
+      "predicted_std_bpm": 1.43,
+      "uncertainty_tier": "LOW",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.980323886871338,
+      "ecg_quality_tier": "OPTIMAL",
+      "ppg_composite_sqi": null,
+      "ppg_quality_tier": "UNAVAILABLE",
+      "is_usable": false,
+      "quality_alert": "PPG input is missing or zeroed",
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": false,
+      "bimodal": false,
+      "ecg_status": "NORMAL",
+      "ppg_status": "MODALITY_EXPERIMENTALLY_ZERO_REPLACED",
+      "is_out_of_distribution": true,
+      "validated_unimodal_model": false,
+      "missing_modalities": [
+        "PPG"
+      ]
+    },
+    "attribution_observations": null,
+    "prolonged_pause_evidence": {
+      "evidence_source": "LIVE_DETECTOR_UNAVAILABLE",
+      "reference_pause_flag": null,
+      "live_pause_detected": false,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 17.7 breaths per minute for the analyzed 30-second signal window (90.0s to 120.0s in recording bidmc43). The estimation is derived from ECG input with PPG experimentally replaced with zero (stress-test condition). Out-of-Distribution Warning: CardioRespNet was trained as a bimodal neural network requiring simultaneous ECG and PPG. Operating with a missing or zero-replaced channel creates an out-of-distribution input condition. There is currently no separately trained and validated unimodal model for this configuration. Modality Status: PPG channel is MODALITY_EXPERIMENTALLY_ZERO_REPLACED. Overall signal quality does not meet standard processing usability criteria. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 1.4 bpm (LOW uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Important Safety Notice: Low predicted model uncertainty does NOT confirm prediction reliability or override warnings when input modalities are degraded, missing, or operating out-of-distribution. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc43",
+      "window_index:6",
+      "time_span:90.0s-120.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:LIVE_INFERENCE",
+      "ecg_sqi:0.98",
+      "uncertainty_std_bpm:1.43"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact.",
+      "Model operated under out-of-distribution input conditions (missing or zero-replaced modality); no dedicated unimodal model exists."
+    ],
+    "requires_review": true,
+    "review_reasons": [
+      "OUT_OF_DISTRIBUTION_MODALITY_CONDITION",
+      "PPG_EXPERIMENTALLY_ZERO_REPLACED",
+      "COMPROMISED_SIGNAL_QUALITY"
+    ],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "LIVE_INFERENCE",
+    "event_id": "evt_live_bidmc43_w6_5a7c5c82",
+    "timestamp_iso": "2026-11-20T21:08:56.321712+00:00",
+    "recording_id": "bidmc43",
+    "patient_id": "s29125",
+    "window_index": 6,
+    "start_time_s": 90.0,
+    "end_time_s": 120.0,
+    "predicted_respiratory_rate_bpm": 19.6,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 0.6961,
+      "predicted_std_bpm": 1.42,
+      "uncertainty_tier": "LOW",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.0,
+      "ecg_quality_tier": "UNUSABLE",
+      "ppg_composite_sqi": 0.9680464662611485,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": false,
+      "quality_alert": "ECG quality is UNUSABLE",
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": false,
+      "ecg_status": "MODALITY_LOW_QUALITY",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": null,
+    "prolonged_pause_evidence": {
+      "evidence_source": "LIVE_DETECTOR_UNAVAILABLE",
+      "reference_pause_flag": null,
+      "live_pause_detected": false,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 19.6 breaths per minute for the analyzed 30-second signal window (90.0s to 120.0s in recording bidmc43). The estimation is derived from synchronized ECG and PPG inputs (with compromised signal quality). Caution: ECG signal quality is UNUSABLE (composite SQI: 0.00), indicating elevated noise or baseline disturbance. Overall signal quality does not meet standard processing usability criteria. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 1.4 bpm (LOW uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Important Safety Notice: Low predicted model uncertainty does NOT confirm prediction reliability or override warnings when input modalities are degraded, missing, or operating out-of-distribution. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc43",
+      "window_index:6",
+      "time_span:90.0s-120.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:LIVE_INFERENCE",
+      "ecg_sqi:0.00",
+      "ppg_sqi:0.97",
+      "uncertainty_std_bpm:1.42"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": true,
+    "review_reasons": [
+      "COMPROMISED_SIGNAL_QUALITY"
+    ],
+    "explanation_version": "2.0.0"
+  },
+  {
+    "pipeline_mode": "LIVE_INFERENCE",
+    "event_id": "evt_live_bidmc43_w6_b1bfd010",
+    "timestamp_iso": "2026-11-20T21:08:56.324939+00:00",
+    "recording_id": "bidmc43",
+    "patient_id": "s29125",
+    "window_index": 6,
+    "start_time_s": 90.0,
+    "end_time_s": 120.0,
+    "predicted_respiratory_rate_bpm": 16.2,
+    "prediction_uncertainty": {
+      "predicted_log_variance": 0.5,
+      "predicted_std_bpm": 1.28,
+      "uncertainty_tier": "LOW",
+      "is_calibrated": false,
+      "calibration_warning": "Predicted uncertainty reflects uncalibrated model output variance. Low uncertainty does NOT confirm prediction accuracy or override signal quality warnings."
+    },
+    "signal_quality": {
+      "ecg_composite_sqi": 0.0,
+      "ecg_quality_tier": "UNUSABLE",
+      "ppg_composite_sqi": 0.9680464662611485,
+      "ppg_quality_tier": "OPTIMAL",
+      "is_usable": false,
+      "quality_alert": "ECG quality is UNUSABLE",
+      "thresholds_note": "OPTIMAL (>=0.70), ACCEPTABLE (0.50-0.70), and DEGRADED (<0.50) are provisional engineering categories, not clinically validated thresholds."
+    },
+    "available_modalities": {
+      "ecg_available": true,
+      "ppg_available": true,
+      "bimodal": false,
+      "ecg_status": "MODALITY_LOW_QUALITY",
+      "ppg_status": "NORMAL",
+      "is_out_of_distribution": false,
+      "validated_unimodal_model": false,
+      "missing_modalities": []
+    },
+    "attribution_observations": null,
+    "prolonged_pause_evidence": {
+      "evidence_source": "LIVE_DETECTOR_UNAVAILABLE",
+      "reference_pause_flag": null,
+      "live_pause_detected": false,
+      "prolonged_intervals_sec": [],
+      "max_interval_sec": null,
+      "requires_clinical_review": false
+    },
+    "research_evaluation": null,
+    "explanation_text": "CardioRespNet estimated a respiratory rate of 16.2 breaths per minute for the analyzed 30-second signal window (90.0s to 120.0s in recording bidmc43). The estimation is derived from synchronized ECG and PPG inputs (with compromised signal quality). Caution: ECG signal quality is UNUSABLE (composite SQI: 0.00), indicating elevated noise or baseline disturbance. Overall signal quality does not meet standard processing usability criteria. Model Uncertainty: The model predicted an aleatoric uncertainty standard deviation of 1.3 bpm (LOW uncertainty tier). This metric reflects neural network output variance rather than a calibrated clinical confidence interval. Important Safety Notice: Low predicted model uncertainty does NOT confirm prediction reliability or override warnings when input modalities are degraded, missing, or operating out-of-distribution. Clinical Governance Notice: CardioRespNet is an artificial intelligence research prototype and does not provide medical diagnoses, clinical classifications, or treatment recommendations. A normal-range numerical estimate does not confirm patient physiological health. All outputs require independent clinician verification.",
+    "evidence_references": [
+      "recording:bidmc43",
+      "window_index:6",
+      "time_span:90.0s-120.0s",
+      "model_architecture:CardioRespNet_v1",
+      "pipeline_mode:LIVE_INFERENCE",
+      "ecg_sqi:0.00",
+      "ppg_sqi:0.97",
+      "uncertainty_std_bpm:1.28"
+    ],
+    "limitations": [
+      "Predictive uncertainty represents aleatoric model variance and has not undergone formal clinical calibration.",
+      "Integrated Gradients attributions reflect gradient sensitivity and do not establish underlying biological causation.",
+      "CardioRespNet estimates respiratory rate from cardiovascular waveforms and may degrade under intense motion artifact."
+    ],
+    "requires_review": true,
+    "review_reasons": [
+      "COMPROMISED_SIGNAL_QUALITY"
+    ],
+    "explanation_version": "2.0.0"
+  }
+]

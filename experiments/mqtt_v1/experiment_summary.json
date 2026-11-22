@@ -1,0 +1,38 @@
+{
+  "experiment_name": "cardiorespnet_mqtt_transport_v1",
+  "milestone": 8,
+  "timestamp_utc": "2026-11-20T22:16:53.249406+00:00",
+  "input_dataset": "experiments\\eshe_v1\\sample_eshe_events.json",
+  "event_count": 11,
+  "raw_waveform_baseline_bytes": 30000,
+  "actual_mean_payload_bytes": {
+    "canonical_json": 3362.5,
+    "compact_json": 2673.9,
+    "compact_bytes": 1386.0
+  },
+  "mean_bandwidth_reduction_pct": {
+    "compact_json": 91.09,
+    "compact_bytes": 95.38
+  },
+  "qos_delivery": {
+    "qos_0_success_rate": 100.0,
+    "qos_1_success_rate": 100.0,
+    "qos_1_mean_latency_ms": 0.63
+  },
+  "resilience_summary": {
+    "zero_loss_at_15pct_drops": true,
+    "duplicates_filtered_at_15pct_drops": 3
+  },
+  "safety_audit": {
+    "zero_raw_waveform_leakage": true,
+    "opaque_patient_pseudonymization_on_topics": true,
+    "live_inference_research_metadata_prohibited": true,
+    "durable_outbox_restart_persistence_verified": true,
+    "persistent_receiver_deduplication_verified": true,
+    "puback_vs_app_ack_separation_verified": true
+  },
+  "artifacts_generated": [
+    "experiments\\mqtt_v1\\mqtt_benchmark_results.json",
+    "experiments\\mqtt_v1\\mqtt_resilience_results.json"
+  ]
+}

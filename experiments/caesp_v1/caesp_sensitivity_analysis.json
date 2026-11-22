@@ -1,0 +1,163 @@
+{
+  "analysis_type": "CAESP_PARAMETER_SENSITIVITY",
+  "total_events": 11,
+  "baseline_weights": {
+    "w_sev": 0.3,
+    "w_ood": 0.2,
+    "w_sqi": 0.15,
+    "w_unc": 0.15,
+    "w_base": 0.08,
+    "w_mqd": 0.05,
+    "w_comp": 0.07
+  },
+  "weight_perturbation_sweep": [
+    {
+      "perturbed_parameter": "w_sev",
+      "delta_pct": -20,
+      "original_weight": 0.3,
+      "perturbed_weight_renormalized": 0.2553,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_sev",
+      "delta_pct": 20,
+      "original_weight": 0.3,
+      "perturbed_weight_renormalized": 0.3396,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_ood",
+      "delta_pct": -20,
+      "original_weight": 0.2,
+      "perturbed_weight_renormalized": 0.1667,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_ood",
+      "delta_pct": 20,
+      "original_weight": 0.2,
+      "perturbed_weight_renormalized": 0.2308,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_sqi",
+      "delta_pct": -20,
+      "original_weight": 0.15,
+      "perturbed_weight_renormalized": 0.1237,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_sqi",
+      "delta_pct": 20,
+      "original_weight": 0.15,
+      "perturbed_weight_renormalized": 0.1748,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_unc",
+      "delta_pct": -20,
+      "original_weight": 0.15,
+      "perturbed_weight_renormalized": 0.1237,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_unc",
+      "delta_pct": 20,
+      "original_weight": 0.15,
+      "perturbed_weight_renormalized": 0.1748,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_base",
+      "delta_pct": -20,
+      "original_weight": 0.08,
+      "perturbed_weight_renormalized": 0.065,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_base",
+      "delta_pct": 20,
+      "original_weight": 0.08,
+      "perturbed_weight_renormalized": 0.0945,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_mqd",
+      "delta_pct": -20,
+      "original_weight": 0.05,
+      "perturbed_weight_renormalized": 0.0404,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_mqd",
+      "delta_pct": 20,
+      "original_weight": 0.05,
+      "perturbed_weight_renormalized": 0.0594,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_comp",
+      "delta_pct": -20,
+      "original_weight": 0.07,
+      "perturbed_weight_renormalized": 0.0568,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    },
+    {
+      "perturbed_parameter": "w_comp",
+      "delta_pct": 20,
+      "original_weight": 0.07,
+      "perturbed_weight_renormalized": 0.0828,
+      "spearman_rank_correlation": 1.0,
+      "tier_stability_pct": 100.0,
+      "tier_matches": "11/11"
+    }
+  ],
+  "anchor_sweep": [
+    {
+      "nominal_rr_anchor_bpm": 14.0,
+      "spearman_rank_correlation_vs_16bpm": 1.0
+    },
+    {
+      "nominal_rr_anchor_bpm": 15.0,
+      "spearman_rank_correlation_vs_16bpm": 1.0
+    },
+    {
+      "nominal_rr_anchor_bpm": 16.0,
+      "spearman_rank_correlation_vs_16bpm": 1.0
+    },
+    {
+      "nominal_rr_anchor_bpm": 17.0,
+      "spearman_rank_correlation_vs_16bpm": 1.0
+    },
+    {
+      "nominal_rr_anchor_bpm": 18.0,
+      "spearman_rank_correlation_vs_16bpm": 0.9273
+    }
+  ]
+}

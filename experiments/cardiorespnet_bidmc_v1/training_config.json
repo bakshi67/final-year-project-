@@ -1,0 +1,26 @@
+{
+  "experiment_name": "cardiorespnet_bidmc_v1",
+  "architecture": "CardioRespNet",
+  "seed": 42,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+  "batch_size": 16,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "weight_rr": 1.0,
+  "weight_phase": 0.25,
+  "max_epochs": 25,
+  "early_stopping_patience": 7,
+  "best_epoch": 4,
+  "best_val_mae": 2.7585158348083496,
+  "total_train_time_sec": 67.87144446372986,
+  "dataset_stats": {
+    "train_recordings": 37,
+    "train_patients": 30,
+    "train_windows": 1147,
+    "val_recordings": 8,
+    "val_patients": 8,
+    "val_windows": 248,
+    "batch_size": 16
+  }
+}

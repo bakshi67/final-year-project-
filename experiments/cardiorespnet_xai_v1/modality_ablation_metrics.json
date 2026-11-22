@@ -1,0 +1,55 @@
+{
+  "conditions": {
+    "bimodal": {
+      "mae_bpm": 2.7585157088147914,
+      "rmse_bpm": 3.9296828094152,
+      "bias_bpm": -1.1472669907701694,
+      "std_error_bpm": 3.7584817991447683,
+      "drift_mean_bpm": 0.0,
+      "drift_std_bpm": 0.0,
+      "drift_abs_median_bpm": 0.0,
+      "total_windows_evaluated": 248,
+      "valid_windows_evaluated": 246
+    },
+    "ecg_only_ablation": {
+      "mae_bpm": 2.3345566047885553,
+      "rmse_bpm": 3.377920155471336,
+      "bias_bpm": -0.047866982173144335,
+      "std_error_bpm": 3.377580987742134,
+      "drift_mean_bpm": 1.1091074405177948,
+      "drift_std_bpm": 1.006816287191299,
+      "drift_abs_median_bpm": 1.1102299690246582,
+      "total_windows_evaluated": 248,
+      "valid_windows_evaluated": 246
+    },
+    "ppg_only_ablation": {
+      "mae_bpm": 3.012461485901499,
+      "rmse_bpm": 4.2923699802270425,
+      "bias_bpm": -2.4740391378480244,
+      "std_error_bpm": 3.507644564597517,
+      "drift_mean_bpm": -1.319734231118233,
+      "drift_std_bpm": 1.285113270117927,
+      "drift_abs_median_bpm": 0.9645247459411621,
+      "total_windows_evaluated": 248,
+      "valid_windows_evaluated": 246
+    },
+    "null_baseline": {
+      "mae_bpm": 2.4455336148176734,
+      "rmse_bpm": 3.6439568796372,
+      "bias_bpm": -1.3536140763662694,
+      "std_error_bpm": 3.3832160251627994,
+      "drift_mean_bpm": -0.19830010014195595,
+      "drift_std_bpm": 1.3484671548872642,
+      "drift_abs_median_bpm": 1.0698280334472656,
+      "total_windows_evaluated": 248,
+      "valid_windows_evaluated": 246
+    }
+  },
+  "methodology": {
+    "type": "Inference-time feature replacement / ablation",
+    "baseline_used": "Zero vector in z-score normalized space",
+    "validation_windows": 248,
+    "valid_ground_truth_windows": 246,
+    "notes": "Evaluates model resilience and reliance on each modality under input zeroing. Noticeable degradation reflects both modality dependence and OOD input shock. Does NOT represent dedicated unimodal training."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "experiment_name": "cardiorespnet_caesp_v1",
+  "milestone": 7,
+  "execution_timestamp": "2026-11-20T21:45:53.280240+00:00",
+  "input_dataset": "experiments/eshe_v1/sample_eshe_events.json",
+  "canonical_event_count": 11,
+  "methodology_reference": "docs/CAESP_METHODOLOGY.md",
+  "configured_scoring_weights": {
+    "w_sev": 0.3,
+    "w_ood": 0.2,
+    "w_sqi": 0.15,
+    "w_unc": 0.15,
+    "w_base": 0.08,
+    "w_mqd": 0.05,
+    "w_comp": 0.07
+  },
+  "mean_delivery_rank": {
+    "caesp": 4.0,
+    "fifo": 7.857,
+    "confidence_only": 5.0,
+    "severity_only": 4.857
+  },
+  "latency_reduction_vs_fifo_pct": 49.09,
+  "bottleneck_retention_top3_pct": 42.86,
+  "safety_audit": {
+    "all_review_required_events_in_highest_tier": true,
+    "zero_event_deletion_or_loss": true,
+    "zero_raw_event_mutation": true,
+    "live_research_isolation_intact": true
+  },
+  "artifacts_generated": [
+    "experiments\\caesp_v1\\caesp_comparison_results.json",
+    "experiments\\caesp_v1\\caesp_sensitivity_analysis.json"
+  ]
+}

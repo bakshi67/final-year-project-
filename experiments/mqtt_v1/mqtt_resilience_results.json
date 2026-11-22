@@ -1,0 +1,39 @@
+{
+  "resilience_experiment_type": "SIMULATED_PACKET_LOSS_AND_DUPLICATION",
+  "simulation_disclaimer": "Simulated in-memory network drop and duplication model; does not represent physical cellular or LoRaWAN measurements.",
+  "sweep_data": [
+    {
+      "simulated_packet_drop_rate_pct": 0,
+      "simulated_duplicate_rate_pct": 10,
+      "messages_enqueued": 11,
+      "messages_delivered_uniquely": 11,
+      "duplicates_filtered_by_receiver": 1,
+      "retries_attempted_by_publisher": 0,
+      "delivery_success_rate_pct": 100.0,
+      "pending_outbox_unacked": 0,
+      "simulation_steps": 11
+    },
+    {
+      "simulated_packet_drop_rate_pct": 5,
+      "simulated_duplicate_rate_pct": 10,
+      "messages_enqueued": 11,
+      "messages_delivered_uniquely": 11,
+      "duplicates_filtered_by_receiver": 2,
+      "retries_attempted_by_publisher": 1,
+      "delivery_success_rate_pct": 100.0,
+      "pending_outbox_unacked": 0,
+      "simulation_steps": 68
+    },
+    {
+      "simulated_packet_drop_rate_pct": 15,
+      "simulated_duplicate_rate_pct": 10,
+      "messages_enqueued": 11,
+      "messages_delivered_uniquely": 11,
+      "duplicates_filtered_by_receiver": 3,
+      "retries_attempted_by_publisher": 4,
+      "delivery_success_rate_pct": 100.0,
+      "pending_outbox_unacked": 0,
+      "simulation_steps": 240
+    }
+  ]
+}

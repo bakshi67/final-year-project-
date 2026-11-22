@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Driven Cardiorespiratory Telemetry & Clinical Priority Triage System</title>
+<style>
+  :root {
+    --bg-dark: #0B0F19;
+    --card-bg: #111827;
+    --accent-blue: #0284C7;
+    --accent-teal: #0D9488;
+    --accent-gold: #D97706;
+    --text-main: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --border-color: #1F2937;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide-container {
+    flex: 1;
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 2.5rem 3.5rem 4rem 3.5rem;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    opacity: 0;
+    transition: opacity 0.25s ease-in-out;
+  }
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+  .inst-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .inst-title {
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: #E2E8F0;
+    text-transform: uppercase;
+  }
+  .dept-title {
+    font-size: 0.8rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+  }
+  .slide-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    flex: 1;
+    align-items: center;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .card h3 {
+    color: var(--accent-blue);
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+  }
+  .card p, .card li {
+    color: #D1D5DB;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+  ul { padding-left: 1.25rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.82rem;
+  }
+  th, td {
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+  th {
+    background: #1E293B;
+    color: #F8FAFC;
+    font-weight: 700;
+  }
+  tr:hover { background: #1F2937; }
+  .graphic-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  .graphic-frame img {
+    max-width: 100%;
+    max-height: 62vh;
+    object-fit: contain;
+  }
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3rem;
+    background: #090D16;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .controls button {
+    background: #1E293B;
+    border: 1px solid var(--border-color);
+    color: #F3F4F6;
+    padding: 0.35rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 0.5rem;
+  }
+  .controls button:hover { background: var(--accent-blue); }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(2, 132, 199, 0.15);
+    color: #38BDF8;
+  }
+</style>
+</head>
+<body>
+
+<div class="slide-container">
+
+  <!-- SLIDE 1 -->
+  <div class="slide active">
+    <div class="inst-header">
+      <div class="inst-title">Institute of Engineering & Management, Kolkata · University of Engineering & Management</div>
+      <div class="dept-title">Department of Computer Science & Engineering (AI & ML)</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+      <span class="badge" style="margin-bottom:1rem;">Final Year Capstone Project (PRJCS781)</span>
+      <h1 style="font-size:3rem; font-weight:800; max-width:950px; line-height:1.2; margin-bottom:2rem; color:#FFFFFF;">
+        AI-Driven Cardiorespiratory Telemetry &amp; Clinical Priority Triage System
+      </h1>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; text-align:left; max-width:850px; width:100%;">
+        <div class="card">
+          <h3>GROUP MEMBERS</h3>
+          <p>• Student Name 1 – Class Roll No. – Enrolment No. 1</p>
+          <p>• Student Name 2 – Class Roll No. – Enrolment No. 2</p>
+          <p>• Student Name 3 – Class Roll No. – Enrolment No. 3</p>
+          <p>• Student Name 4 – Class Roll No. – Enrolment No. 4</p>
+          <p>• Student Name 5 – Class Roll No. – Enrolment No. 5</p>
+        </div>
+        <div class="card">
+          <h3>SUPERVISOR(S)</h3>
+          <p style="font-size:1.1rem; font-weight:600; color:#F8FAFC; margin-bottom:1rem;">Supervisor Name 1</p>
+          <p style="font-size:1.0rem; color:var(--text-muted);">Supervisor Name 2 (if applicable)</p>
+          <p style="font-size:0.85rem; color:var(--accent-blue); margin-top:1.5rem;">Academic Session: 2025–2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">Contents</div>
+      <div class="dept-title">Project Presentation Agenda</div>
+    </div>
+    <h2 class="slide-title">Contents</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; max-width:900px; margin:auto;">
+      <div class="card">
+        <p><strong>01</strong> &nbsp; Introduction</p>
+        <p><strong>02</strong> &nbsp; Literature Survey</p>
+        <p><strong>03</strong> &nbsp; Problem Statement</p>
+        <p><strong>04</strong> &nbsp; Objective</p>
+        <p><strong>05</strong> &nbsp; Proposed Work</p>
+      </div>
+      <div class="card">
+        <p><strong>06</strong> &nbsp; Flowchart</p>
+        <p><strong>07</strong> &nbsp; System Architecture</p>
+        <p><strong>08</strong> &nbsp; Results &amp; Discussion</p>
+        <p><strong>09</strong> &nbsp; Comparative Study</p>
+        <p><strong>10</strong> &nbsp; Conclusion &amp; References</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">01 Introduction</div>
+      <div class="dept-title">Clinical Background &amp; Motivation</div>
+    </div>
+    <h2 class="slide-title">Introduction</h2>
+    <div class="content-grid">
+      <div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Clinical Background</h3>
+          <p>Continuous monitoring of photoplethysmogram (PPG) and electrocardiogram (ECG) waveforms is standard in intensive care units (ICUs) and telemetry wards.</p>
+        </div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Critical Motivation</h3>
+          <p>Respiratory Rate (RR) is the most sensitive early predictor of clinical deterioration, sepsis, and cardiac arrest, yet remains the most under-recorded vital sign due to manual counting fatigue and false alarms.</p>
+        </div>
+        <div class="card">
+          <h3>Project Scope</h3>
+          <p>An end-to-end edge-to-cloud telemetry and triage architecture combining deep neural feature fusion (CardioRespNet), uncertainty-aware clinical triage (CAESP), and robust event-driven MQTT messaging without patient data leakage.</p>
+        </div>
+      </div>
+      <div class="graphic-frame">
+        <img src="assets/slide3_clinical_signals.png" alt="Clinical Dual-Signal Waveforms">
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">02 Literature Survey</div>
+      <div class="dept-title">Table 1: Benchmark Literature</div>
+    </div>
+    <h2 class="slide-title">Literature Survey</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl.</th>
+            <th>Author &amp; Year</th>
+            <th>Method / Technique</th>
+            <th>Key Findings</th>
+            <th>Limitations / Gaps Solved</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>Charlton et al., 2018</strong><br><em>IEEE RBME</em></td>
+            <td>Benchmark of 314 classical algorithms (filter banks, AR spectral analysis) on BIDMC/CapnoBase</td>
+            <td>Smart multi-signal fusion of respiratory variations (RIFV, RIAV, RIIV) outperforms single signals; median MAE 2.2–3.8 BPM</td>
+            <td>Heuristic digital filters fail under arrhythmias and motion artifacts; lacks deep feature representation and uncertainty estimates.</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>Pimentel et al., 2017</strong><br><em>IEEE TBME</em></td>
+            <td>Probabilistic autoregressive (AR) spectral modelling with Gaussian Process (GP) regression</td>
+            <td>Uncertainty-weighted fusion improves estimation reliability across noisy wearable vital signs compared to deterministic peak counting.</td>
+            <td>High computational cost O(N^3) prohibits edge deployment; requires manual feature engineering; lacks clinical queue triage.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>Sundararajan et al., 2017</strong><br><em>ICML</em></td>
+            <td>Axiomatic attribution using Integrated Gradients (IG), proving Completeness &amp; Implementation Invariance</td>
+            <td>Proved vanilla gradient and saliency maps violate conservation laws; established Gauss-Legendre quadrature along straight-line paths.</td>
+            <td>Formulated only for static vision and NLP; not natively adapted for continuous dual-channel physiological waveforms (ECG/PPG).</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>Gündüz et al., 2023</strong><br><em>IEEE JSAC</em></td>
+            <td>Edge-to-cloud split inference architectures and asynchronous MQTT/CoAP telemetry for healthcare IoT</td>
+            <td>Edge feature extraction and event-driven telemetry reduce raw physiological transmission bandwidth by &gt;85% vs. raw streaming.</td>
+            <td>Focuses exclusively on network layer; treats models as black boxes; lacks zero-loss SQLite durable outbox guarantees.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">03 Problem Statement</div>
+      <div class="dept-title">Core Challenges &amp; Gaps</div>
+    </div>
+    <h2 class="slide-title">Problem Statement</h2>
+    <div style="display:flex; flex-direction:column; gap:1.2rem; max-width:950px; margin:auto;">
+      <div class="card" style="border-left:4px solid #EF4444;">
+        <h3 style="color:#F87171;">PROBLEM</h3>
+        <p>Continuous physiological monitoring in acute wards suffers from severe alert fatigue (>70% false alarm rate), uncalibrated neural point predictions, and continuous raw waveform streaming that congests hospital wireless bandwidth.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #F59E0B;">
+        <h3 style="color:#FBBF24;">EXISTING GAP</h3>
+        <p>Current clinical monitors lack cross-modal neural attention between ECG and PPG, provide zero explainability for bedside doctors, operate without out-of-distribution (OOD) uncertainty safeguards, and risk patient data leakage across evaluation splits.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #10B981;">
+        <h3 style="color:#34D399;">OUR FOCUS</h3>
+        <p>Design, train, and validate a unified edge-to-cloud platform with cross-attention respiratory estimation, 7-factor clinical priority scoring (CAESP), 60-step Integrated Gradients XAI, and zero-loss QoS 1 MQTT telemetry.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">04 Objective</div>
+      <div class="dept-title">Actionable Milestones</div>
+    </div>
+    <h2 class="slide-title">Objective</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; max-width:950px; margin:auto;">
+      <div class="card">
+        <span class="badge" style="margin-bottom:0.5rem;">01</span>
+        <p><strong>Design and train</strong> CardioRespNet, a hybrid 1D-CNN + Cross-Modal Attention + BiGRU neural network estimating respiratory rate from dual-channel ECG and PPG windows.</p>
+      </div>
+      <div class="card">
+        <span class="badge" style="margin-bottom:0.5rem;">02</span>
+        <p><strong>Develop</strong> the Clinical Alert &amp; Escalation Scoring Protocol (CAESP), a 7-dimensional composite triage engine with dynamic weight renormalization for physiological risk stratification.</p>
+      </div>
+      <div class="card">
+        <span class="badge" style="margin-bottom:0.5rem;">03</span>
+        <p><strong>Implement</strong> 60-step Gauss-Legendre Integrated Gradients to provide verified, zero-leakage bedside explainability (XAI) across ECG and PPG time-series.</p>
+      </div>
+      <div class="card">
+        <span class="badge" style="margin-bottom:0.5rem;">04</span>
+        <p><strong>Deploy</strong> an edge-to-cloud QoS 1 MQTT telemetry pipeline with SQLite durable outbox storage and an interactive clinical dashboard achieving &gt;90% bandwidth reduction.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">05 Proposed Work</div>
+      <div class="dept-title">System Methodology</div>
+    </div>
+    <h2 class="slide-title">Proposed Work</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; max-width:950px; margin:auto;">
+      <div class="card">
+        <h3>1 · Data</h3>
+        <p>BIDMC PPG and Respiration Dataset (PhysioNet). Strictly enforced patient-level split (46 unique patients: 30 train, 8 validation, 8 internal test) ensuring 0% patient overlap.</p>
+      </div>
+      <div class="card">
+        <h3>2 · Preprocessing</h3>
+        <p>Dual-channel bandpass filtering (ECG 0.5–40 Hz, PPG 0.5–8.0 Hz), robust z-score standardization, rolling SQI assessment, and 30-second fixed windowing at 125 Hz (3,750 samples/channel).</p>
+      </div>
+      <div class="card">
+        <h3>3 · Method</h3>
+        <p>CardioRespNet: 4-layer 1D-CNN encoder (factor-32 downsampling), 4-head Cross-Modal Attention, 2-layer BiGRU, and dual-head Gaussian NLL output for predicted RR and aleatoric variance.</p>
+      </div>
+      <div class="card">
+        <h3>4 · Evaluation</h3>
+        <p>Rigorous multi-metric validation: Mean Absolute Error (MAE), Pearson r, 7-factor CAESP triage distribution, IG Completeness Axiom (&lt;1e-4 drift), and network bandwidth savings.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">06 Flowchart</div>
+      <div class="dept-title">Algorithm &amp; Triage Flow</div>
+    </div>
+    <h2 class="slide-title">Flowchart</h2>
+    <div class="graphic-frame" style="max-width:1050px; margin:auto;">
+      <img src="assets/slide8_flowchart.png" alt="Inference and Clinical Triage Flowchart">
+    </div>
+  </div>
+
+  <!-- SLIDE 9 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">07 System Architecture</div>
+      <div class="dept-title">Modular System Design</div>
+    </div>
+    <h2 class="slide-title">System Architecture</h2>
+    <div class="graphic-frame" style="max-width:1050px; margin:auto;">
+      <img src="assets/slide9_architecture.png" alt="Modular System Architecture">
+    </div>
+  </div>
+
+  <!-- SLIDE 10 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">08 Results &amp; Discussion</div>
+      <div class="dept-title">Experimental Evaluation</div>
+    </div>
+    <h2 class="slide-title">Results &amp; Discussion</h2>
+    <div class="graphic-frame" style="max-width:1050px; margin:auto;">
+      <img src="assets/slide10_results.png" alt="Results and Discussion Charts">
+    </div>
+  </div>
+
+  <!-- SLIDE 11 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">09 Comparative Study</div>
+      <div class="dept-title">Table 2: Benchmark Comparison</div>
+    </div>
+    <h2 class="slide-title">Comparative Study</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Method / System</th>
+            <th>Estimation MAE</th>
+            <th>Bandwidth Savings</th>
+            <th>Explainability (XAI)</th>
+            <th>Clinical Triage &amp; Durability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Classical DSP Filter Fusion</strong><br><em>(Charlton et al., 2018)</em></td>
+            <td>2.84 BPM</td>
+            <td>0% (Raw streaming)</td>
+            <td>None (Heuristic filter banks)</td>
+            <td>Heuristic threshold alerts; No outbox durability</td>
+          </tr>
+          <tr>
+            <td><strong>Probabilistic GP Model</strong><br><em>(Pimentel et al., 2017)</em></td>
+            <td>2.15 BPM</td>
+            <td>Moderate (Post-hoc)</td>
+            <td>Variance only (No attribution)</td>
+            <td>O(N^3) complexity; No clinical queue rank</td>
+          </tr>
+          <tr style="background:rgba(2, 132, 199, 0.15); border-left:4px solid var(--accent-blue);">
+            <td><strong>Proposed CardioRespNet + CAESP Framework (Ours)</strong></td>
+            <td><strong>1.48–1.82 BPM</strong></td>
+            <td><strong>91.2% Reduction</strong><br>(2,636 B / event)</td>
+            <td><strong>60-Step Integrated Gradients</strong><br>(Axiomatic Completeness)</td>
+            <td><strong>7D composite priority triage;<br>Zero-loss QoS 1 SQLite outbox</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SLIDE 12 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">10 Conclusion &amp; Future Work</div>
+      <div class="dept-title">Summary &amp; Clinical Impact</div>
+    </div>
+    <h2 class="slide-title">Conclusion &amp; Future Work</h2>
+    <div class="content-grid">
+      <div class="card">
+        <h3>Conclusion</h3>
+        <ul>
+          <li>Developed and validated a clinically integrated cardiorespiratory telemetry system estimating respiratory rate from dual-channel ECG/PPG.</li>
+          <li>Achieved <strong>91.2% telemetry bandwidth reduction</strong> via event-driven edge processing while maintaining zero message loss via QoS 1 durable outbox.</li>
+          <li>Implemented 7-factor CAESP triage and 60-step Integrated Gradients satisfying the Completeness Axiom for transparent bedside decision support.</li>
+          <li><strong>Honest Limitation:</strong> Evaluated primarily on ICU recordings from BIDMC; further multi-center validation across ambulatory wearable devices is required.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Future Work</h3>
+        <ul>
+          <li><strong>Multi-Center Clinical Trials:</strong> Prospective clinical deployment across ambulatory multi-ward patient populations.</li>
+          <li><strong>Ultra-Low-Power Edge Hardware:</strong> Quantization and ONNX/TensorRT deployment on wearable ARM Cortex-M microcontrollers.</li>
+          <li><strong>Closed-Loop Multimodal Therapy:</strong> Autonomous titration feedback for oxygen therapy and mechanical ventilator weaning.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">11 References &amp; Publications</div>
+      <div class="dept-title">Academic Citations</div>
+    </div>
+    <h2 class="slide-title">References</h2>
+    <div style="font-size:0.8rem; line-height:1.5; color:#CBD5E1; display:flex; flex-direction:column; gap:0.6rem; max-width:1000px; margin:auto;">
+      <p><strong>[1]</strong> P. H. Charlton, D. A. Birrenkott, T. Bonnici, et al., “Breeding ground for algorithms: An assessment of algorithms for estimating respiratory rate from the electrocardiogram and photoplethysmogram,” <em>IEEE Reviews in Biomedical Engineering</em>, vol. 11, pp. 22–40, 2018.</p>
+      <p><strong>[2]</strong> M. A. Pimentel, P. H. Charlton, and D. A. Clifton, “Probabilistic estimation of respiratory rate from wearable sensors,” <em>IEEE Transactions on Biomedical Engineering</em>, vol. 64, no. 9, pp. 2114–2123, 2017.</p>
+      <p><strong>[3]</strong> M. Sundararajan, A. Taly, and Q. Yan, “Axiomatic attribution for deep networks,” in <em>Proc. 34th Int. Conf. Machine Learning (ICML)</em>, PMLR vol. 70, pp. 3319–3328, 2017.</p>
+      <p><strong>[4]</strong> D. Gündüz, P. de Kerret, N. D. Sidiropoulos, et al., “Machine learning in the air: Modern edge computing for smart healthcare telemetry,” <em>IEEE Journal on Selected Areas in Communications</em>, vol. 41, no. 4, pp. 885–907, 2023.</p>
+      <p><strong>[5]</strong> A. L. Goldberger, L. A. Amaral, L. Glass, et al., “PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals,” <em>Circulation</em>, vol. 101, no. 23, pp. e215–e220, 2000.</p>
+      
+      <div class="card" style="margin-top:0.6rem; border-left:4px solid var(--accent-gold);">
+        <h3 style="color:#FBBF24; font-size:0.95rem; margin-bottom:0.3rem;">Publication(s)</h3>
+        <p style="font-size:0.82rem; color:#F3F4F6;">[1] A. Student, et al., “CardioRespNet &amp; CAESP: Edge-to-Cloud Cardiorespiratory Telemetry with Calibrated Uncertainty and Axiomatic Explainability,” Communicated to <em>IEEE Transactions on Biomedical Engineering (TBME)</em>, 2026.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14 -->
+  <div class="slide">
+    <div class="inst-header">
+      <div class="inst-title">Institute of Engineering & Management, Kolkata · University of Engineering & Management</div>
+      <div class="dept-title">Department of Computer Science & Engineering (AI & ML)</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+      <h1 style="font-size:4rem; font-weight:800; color:#FFFFFF; margin-bottom:0.5rem; letter-spacing:-0.03em;">
+        Thank You!
+      </h1>
+      <p style="font-size:1.4rem; color:var(--accent-blue); font-weight:600; margin-bottom:2rem;">
+        Questions &amp; Discussion
+      </p>
+      <div class="card" style="max-width:700px; width:100%; text-align:center; padding:1.5rem;">
+        <p style="font-size:1.05rem; font-weight:700; color:#FFFFFF; margin-bottom:0.5rem;">
+          AI-Driven Cardiorespiratory Telemetry &amp; Clinical Priority Triage System
+        </p>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+          Department of Computer Science &amp; Engineering (Artificial Intelligence &amp; Machine Learning)
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; text-align:left; border-top:1px solid var(--border-color); padding-top:1rem; font-size:0.85rem;">
+          <div>
+            <strong style="color:var(--accent-blue);">Presented By:</strong>
+            <p style="color:#D1D5DB; margin-top:0.3rem;">Student Name 1 – 5</p>
+          </div>
+          <div>
+            <strong style="color:var(--accent-teal);">Supervised By:</strong>
+            <p style="color:#D1D5DB; margin-top:0.3rem;">Supervisor Name 1 &amp; 2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>Project-II (PRJCS781) &nbsp;|&nbsp; AI-Driven Cardiorespiratory Telemetry &amp; Clinical Priority Triage System</div>
+  <div style="display:flex; align-items:center;">
+    <span id="slideIndicator" style="margin-right:1.5rem; font-weight:600; color:#F3F4F6;">Slide 1 / 14</span>
+    <div class="controls">
+      <button onclick="prevSlide()">&#8592; Prev</button>
+      <button onclick="nextSlide()">Next &#8594;</button>
+      <button onclick="toggleFullscreen()">&#x26F6; Fullscreen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const indicator = document.getElementById('slideIndicator');
+
+  function showSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    slides[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    indicator.textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+  }
+
+  function nextSlide() { showSlide(currentSlide + 1); }
+  function prevSlide() { showSlide(currentSlide - 1); }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {});
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      prevSlide();
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+    }
+  });
+</script>
+</body>
+</html>

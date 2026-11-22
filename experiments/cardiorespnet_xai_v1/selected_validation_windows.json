@@ -1,0 +1,58 @@
+[
+  {
+    "role": "ordinary_low_error_primary",
+    "val_index": 130,
+    "record_id": "bidmc43",
+    "patient_id": "s29125",
+    "window_index": 6,
+    "start_time_s": 90.0,
+    "end_time_s": 120.0,
+    "target_rr_bpm": 16.181230545043945,
+    "target_is_valid": true,
+    "pause_flag": false,
+    "predicted_rr_bpm": 16.155038833618164,
+    "prediction_error_bpm": 0.02619171142578125
+  },
+  {
+    "role": "prolonged_pause_window",
+    "val_index": 198,
+    "record_id": "bidmc46",
+    "patient_id": "s29866",
+    "window_index": 12,
+    "start_time_s": 180.0,
+    "end_time_s": 210.0,
+    "target_rr_bpm": null,
+    "target_is_valid": false,
+    "pause_flag": true,
+    "predicted_rr_bpm": 15.723539352416992,
+    "prediction_error_bpm": null
+  },
+  {
+    "role": "high_prediction_error_tachypnea",
+    "val_index": 100,
+    "record_id": "bidmc32",
+    "patient_id": "s17756",
+    "window_index": 7,
+    "start_time_s": 105.0,
+    "end_time_s": 135.0,
+    "target_rr_bpm": 26.132404327392578,
+    "target_is_valid": true,
+    "pause_flag": false,
+    "predicted_rr_bpm": 15.991243362426758,
+    "prediction_error_bpm": 10.14116096496582
+  },
+  {
+    "role": "ordinary_low_error_secondary",
+    "val_index": 242,
+    "record_id": "bidmc53",
+    "patient_id": "s32628",
+    "window_index": 25,
+    "start_time_s": 375.0,
+    "end_time_s": 405.0,
+    "target_rr_bpm": 19.582244873046875,
+    "target_is_valid": true,
+    "pause_flag": false,
+    "predicted_rr_bpm": 19.599380493164062,
+    "prediction_error_bpm": 0.0171356201171875
+  }
+]
