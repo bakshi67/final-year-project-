@@ -26,6 +26,57 @@ from config.settings import settings
 
 BIDMC_ZIP_URL = "https://physionet.org/static/published-projects/bidmc/bidmc-ppg-and-respiration-dataset-1.0.0.zip"
 EXPECTED_RECORDING_COUNT = 53
+DOWNLOAD_TIMEOUT_SECONDS = 60
+DOWNLOAD_CHUNK_SIZE = 1024 * 1024
+
+
+def _download_archive(url: str, zip_path: Path) -> None:
+    """Download an archive with a finite socket timeout and discard partial files."""
+    partial_path = zip_path.with_name(f"{zip_path.name}.part")
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "CardioRespNet public dataset downloader"},
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
+            content_length = response.headers.get("Content-Length")
+            expected_bytes = int(content_length) if content_length else None
+            downloaded_bytes = 0
+            last_reported_percent = 0
+
+            with partial_path.open("wb") as archive_file:
+                while True:
+                    chunk = response.read(DOWNLOAD_CHUNK_SIZE)
+                    if not chunk:
+                        break
+                    archive_file.write(chunk)
+                    downloaded_bytes += len(chunk)
+
+                    if expected_bytes:
+                        percent = int(downloaded_bytes * 100 / expected_bytes)
+                        if percent >= last_reported_percent + 10 or downloaded_bytes == expected_bytes:
+                            print(
+                                f"  Progress: {percent}% "
+                                f"[{downloaded_bytes / (1024 * 1024):.1f} MB / "
+                                f"{expected_bytes / (1024 * 1024):.1f} MB]",
+                                flush=True,
+                            )
+                            last_reported_percent = percent
+
+            if expected_bytes is not None and downloaded_bytes != expected_bytes:
+                raise OSError(
+                    f"Incomplete archive: received {downloaded_bytes} of {expected_bytes} bytes"
+                )
+
+        partial_path.replace(zip_path)
+    except (OSError, urllib.error.URLError) as exc:
+        raise RuntimeError(
+            f"Could not download the BIDMC archive from PhysioNet within "
+            f"{DOWNLOAD_TIMEOUT_SECONDS} seconds per network read: {exc}"
+        ) from exc
+    finally:
+        partial_path.unlink(missing_ok=True)
 
 
 def check_disk_space(target_path: Path, min_free_gb: float = 1.0) -> bool:
@@ -53,21 +104,11 @@ def download_bidmc_dataset(
     zip_filename = "bidmc-ppg-and-respiration-dataset-1.0.0.zip"
     zip_path = output_dir / zip_filename
 
-    # Download archive if not already present
-    if not zip_path.exists() or force_download:
+    # Redownload absent or incomplete archives rather than reusing a partial file.
+    if not zip_path.is_file() or force_download or not zipfile.is_zipfile(zip_path):
         logger.info(f"Downloading BIDMC dataset from {BIDMC_ZIP_URL}...")
         print(f"Downloading BIDMC dataset archive (~208 MB) to {zip_path}...")
-        
-        def reporthook(block_num, block_size, total_size):
-            downloaded = block_num * block_size
-            if total_size > 0:
-                percent = min(100.0, downloaded * 100.0 / total_size)
-                mb_down = downloaded / (1024 * 1024)
-                mb_tot = total_size / (1024 * 1024)
-                sys.stdout.write(f"\r  Progress: {percent:5.1f}% [{mb_down:6.1f} MB / {mb_tot:6.1f} MB]")
-                sys.stdout.flush()
-
-        urllib.request.urlretrieve(BIDMC_ZIP_URL, str(zip_path), reporthook=reporthook)
+        _download_archive(BIDMC_ZIP_URL, zip_path)
         print("\nDownload complete.")
         logger.info(f"Download complete: {zip_path} ({zip_path.stat().st_size} bytes)")
     else:

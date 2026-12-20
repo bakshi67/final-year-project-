@@ -72,10 +72,7 @@ is_dark = (st.session_state.theme_mode == "🌙 Dark")
 # 3. Inject Editorial Clinical Design Tokens (Dynamic Light / Dark Theme)
 st.markdown(get_clinical_css(is_dark=is_dark), unsafe_allow_html=True)
 
-# 4. Initialize Session State & Runner Singleton
-runner = init_session_state()
-
-# 5. Clinical Header Banner
+# 4. Clinical Header Banner
 st.markdown(
     """
     <div class="clinical-header">
@@ -94,6 +91,9 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
+# 5. Initialize Session State & Runner Singleton
+runner = init_session_state()
 
 # 6. Session & Patient Selection Controls (All in One Aligned Line)
 auth_recs = get_authorized_recordings()
