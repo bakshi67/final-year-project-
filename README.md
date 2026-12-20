@@ -72,6 +72,16 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 python tests/test_environment.py
 ```
 
+### Deploy the Streamlit Dashboard
+The original interactive dashboard can be deployed from GitHub using Streamlit
+Community Cloud. Select `src/dashboard/app.py` as the app file. On first startup, the
+app downloads and verifies the official BIDMC archive (about 208 MB), then makes the
+authorized Train and Validation recordings available. Cold starts may take longer
+while the archive is downloaded and extracted.
+
+The GitHub repository does not include the dataset itself. The app reads the dataset
+from its runtime storage and does not require the dataset to be committed to Git.
+
 ---
 
 ## 5. Dataset Governance & Licensing

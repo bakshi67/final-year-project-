@@ -14,10 +14,17 @@ importlib.reload(mqtt_pub_mod)
 import src.integration.telemetry_runner as telemetry_runner_mod
 importlib.reload(telemetry_runner_mod)
 
+from pathlib import Path
 from typing import Optional, List
 import streamlit as st
 
+from src.acquisition.deployment_setup import ensure_bidmc_dataset_available
 from src.integration.telemetry_runner import TelemetryRunner, TelemetryRunResult
+
+
+@st.cache_resource(show_spinner="Preparing the public BIDMC dataset (first launch may download about 208 MB)...")
+def _ensure_bidmc_dataset() -> Path:
+    return ensure_bidmc_dataset_available()
 
 
 def init_session_state(checkpoint_path=None) -> TelemetryRunner:
@@ -26,6 +33,7 @@ def init_session_state(checkpoint_path=None) -> TelemetryRunner:
         del st.session_state["runner"]
 
     if "runner" not in st.session_state:
+        _ensure_bidmc_dataset()
         st.session_state.runner = TelemetryRunner(
             checkpoint_path=checkpoint_path,
             use_mock_broker=True,
